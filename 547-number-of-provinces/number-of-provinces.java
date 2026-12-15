@@ -6,18 +6,25 @@ class Solution {
         for(int i=0;i<n;i++){
             if(vis[i]!=1){
                 count++;
-                dfs(i,vis,isConnected);
+                bfs(i,vis,isConnected);
             }
         }
         return count;
     }
-    private void dfs(int Node,int[] vis,int[][] isConnected){
+    private void bfs(int Node,int[] vis,int[][] isConnected){
+        
+        Queue<Integer> q = new LinkedList<>();
+        q.add(Node);
         vis[Node] = 1;
         int n = isConnected.length;
-        for(int i=0;i<n;i++){
-            if(isConnected[Node][i] == 1 && vis[i]!=1){
-                dfs(i,vis,isConnected);
-            }
+        while(!q.isEmpty()){
+            int temp = q.poll();
+            vis[temp] = 1;
+             for(int i=0;i<n;i++){
+                if(isConnected[temp][i] == 1 && vis[i]!= 1){
+                    q.add(i);
+                }
+             }  
+        }
         }
     }
-}
