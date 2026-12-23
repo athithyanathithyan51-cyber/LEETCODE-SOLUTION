@@ -7,7 +7,7 @@ class Solution {
         }
        
         int min_sum = Integer.MAX_VALUE;
-        for(int i=0;i<n-(n-k)+1;i++){
+        for(int i=0;i<k+1;i++){
              int sum2 = 0;
             for(int j=i;j<n-k+i;j++){
                 sum2 += cardPoints[j];
